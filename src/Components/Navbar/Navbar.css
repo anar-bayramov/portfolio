@@ -1,0 +1,387 @@
+/* Navbar.css — Modern Responsive Navigation */
+
+/* Reset & base */
+.navbar,
+.navbar * {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+
+  padding: 1rem 3rem;
+
+  background: rgba(12, 14, 22, 0.55);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  font-family: "Inter", "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+.nav-logo a {
+  display: inline-block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+
+  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.nav-logo a:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+}
+
+/* ============================================
+   DESKTOP LINKS
+   ============================================ */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  position: relative;
+  display: inline-block;
+  padding: 0.55rem 0;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  color: rgba(230, 235, 245, 0.78);
+
+  transition: color 0.3s ease;
+}
+
+/* Alt xətt */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+
+  transform: translateX(-50%);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #ffffff;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+  width: 100%;
+}
+
+.nav-links li a:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   HAMBURGER BUTTON (mobil)
+   ============================================ */
+.menu-btn {
+  display: none;                  /* desktop-da gizli */
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  padding: 0;
+
+  font-size: 1.5rem;
+  color: #e6ebf5;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.menu-btn:hover {
+  color: #ffffff;
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+.menu-btn:active {
+  transform: scale(0.95);
+}
+
+.menu-btn:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* ============================================
+   MOBILE SIDEBAR
+   ============================================ */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  width: min(320px, 82vw);
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 1.5rem;
+
+  background: linear-gradient(
+    160deg,
+    rgba(15, 18, 28, 0.98),
+    rgba(10, 11, 16, 0.99)
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+  z-index: 1100;
+  overflow-y: auto;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* Yuxarı accent xətti */
+.mobile-menu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee, transparent);
+  opacity: 0.9;
+}
+
+/* ============================================
+   CLOSE BUTTON
+   ============================================ */
+.close-btn {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  padding: 0;
+
+  color: #e6ebf5;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  transform: rotate(90deg);
+}
+
+.close-btn:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* ============================================
+   MOBILE NAV LINKS
+   ============================================ */
+.mobile-nav-links {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-nav-links li a {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  padding: 0.95rem 1rem;
+
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: rgba(230, 235, 245, 0.78);
+
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    padding-left 0.3s ease;
+}
+
+/* Sol tərəfdə nazik xətt (hover üçün) */
+.mobile-nav-links li a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+
+  width: 3px;
+  height: 60%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #6366f1, #22d3ee);
+
+  transition: transform 0.3s ease;
+}
+
+.mobile-nav-links li a:hover,
+.mobile-nav-links li a:focus-visible {
+  color: #ffffff;
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(129, 140, 248, 0.28);
+  padding-left: 1.35rem;
+  outline: none;
+}
+
+.mobile-nav-links li a:hover::before,
+.mobile-nav-links li a:focus-visible::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+/* ============================================
+   OVERLAY (arxa fon qaralması) — pseudo ilə
+   ============================================ */
+.navbar::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 1050;
+}
+
+/* JS-də .open class-ı aside-ə verildiyi üçün :has() ilə tuturuq */
+.navbar:has(.mobile-menu.open)::after {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Desktop → mobil keçid */
+@media (max-width: 860px) {
+  .navbar {
+    padding: 0.9rem 1.5rem;
+  }
+
+  .nav-links {
+    display: none;               /* desktop menyu gizlənir */
+  }
+
+  .menu-btn {
+    display: inline-flex;        /* hamburger görünür */
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    padding: 0.85rem 1.1rem;
+  }
+
+  .nav-logo a {
+    font-size: 1.15rem;
+  }
+
+  .mobile-menu {
+    width: 88vw;
+    padding: 1.25rem;
+  }
+
+  .mobile-nav-links li a {
+    font-size: 0.95rem;
+    padding: 0.85rem 0.9rem;
+  }
+}
+
+/* Body scroll kilidi (JS-də və ya CSS-də) */
+body:has(.mobile-menu.open) {
+  overflow: hidden;
+}

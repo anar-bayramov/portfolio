@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Unbounded:wght@500;700;900&display=swap');/* Bütün sayt üçün əsas mətn fontu */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Sora', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Bütün başlıqlar üçün xarakterli font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Unbounded', sans-serif;
+}
+
+
+/* Yalnız Home-dakı əsas başlıq (ad və soyad) Syne olsun */
+.home-text h1 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(3rem, 6.5vw, 5.2rem); 
+  font-weight: 800; /* Premium görünüş üçün maksimum qalınlıq */
+  line-height: 1.1;
+  letter-spacing: -0.04em; /* Hərfləri bir az sıxaraq daha kompakt və lüks görünüş veririk */
+}
+/* =========================================
+   1. ÇOX İNCƏ VƏ YAZINI ÖRTMƏYƏN CURSOR
+   ========================================= */
+*,
+*::before,
+*::after {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 2.5L13 8.5L8.2 9.8L6.5 14L3 2.5Z' fill='none' stroke='%2338bdf8' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2.5, auto;
+}
+
+/* Linklər və düymələr — yazını örtməyən incə göstərici */
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select,
+label[for],
+.clickable {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 2.5L12.5 8L8.2 9.4L6.5 13.5L4 2.5Z' fill='none' stroke='%23c084fc' stroke-width='1.25' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2.5, pointer;
+}
+
+/* Klaviatura və ya fokus zamanı elementin özündə zərif haşiyə */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1.5px solid rgba(56, 189, 248, 0.65);
+  outline-offset: 2px;
+}
+
+/* Input, textarea və mətn sahələri — təmiz, maneəsiz yazı kursoru */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="number"],
+input[type="tel"],
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+/* =========================================
+   2. AĞ ZOLAQSIZ, YUMŞAQ VƏ XƏFİF SCROLL ÇUBUĞU
+   ========================================= */
+html,
+body {
+  background-color: #0b0f19;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  transition: background 0.25s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.65);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+::selection {
+  color: #cac4c4;
+  background: #222b6a;
+}
+
+::-moz-selection {
+  color: #cac4c4;
+  background: #222b6a;
+}
+
+
+
+
+

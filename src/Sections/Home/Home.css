@@ -1,0 +1,247 @@
+/* =========================================
+   ƏSAS BÖLMƏ VƏ FON
+   ========================================= */
+.home-section {
+  --home-bg: #0b1020;
+  --home-text: #f4f7ff;
+  --home-muted: #a6b0c5;
+  --home-accent: #7c8cff;
+  --home-accent-2: #39d5c5;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--home-text);
+  background:
+    radial-gradient(ellipse at 78% 28%, rgb(124 140 255 / 16%), transparent 38%),
+    radial-gradient(ellipse at 18% 78%, rgb(57 213 197 / 10%), transparent 35%),
+    var(--home-bg);
+}
+
+.home-section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* =========================================
+   KONTEYNER
+   ========================================= */
+.home-context {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100% - 48px, 1120px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 100px 0;
+}
+
+.home-text {
+  max-width: 760px;
+  animation: home-fade-in 800ms ease-out both;
+}
+
+/* =========================================
+   MƏTN HİSSƏSİ (YENİ STRUKTUR)
+   ========================================= */
+
+/* "Salam, Mən" hissəsi (Kiçik və solğun) */
+.home-text .greeting {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+/* "Anar Bayramov" hissəsi (Böyük, qalın və qradiyentli) */
+.home-text .ad {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: clamp(3rem, 7vw, 5.2rem); /* Çox böyük ölçü */
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: transparent;
+  background: linear-gradient(100deg, var(--home-accent), var(--home-accent-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* "Full Stack Developer" hissəsi */
+.home-text .job-title {
+  margin: 22px 0 16px;
+  color: #c3caff;
+  font-size: clamp(1.15rem, 2.6vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Paraqraf */
+.home-text p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: clamp(1rem, 1.8vw, 1.12rem);
+  line-height: 1.9;
+}
+
+/* =========================================
+   DÜYMƏLƏR
+   ========================================= */
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.home-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 999px;
+  color: var(--home-text);
+  background: rgb(255 255 255 / 5%);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.home-buttons a:first-child {
+  border-color: transparent;
+  color: #0b1020;
+  background: linear-gradient(100deg, var(--home-accent), var(--home-accent-2));
+  box-shadow: 0 10px 30px rgb(124 140 255 / 20%);
+}
+
+.home-buttons a:hover {
+  transform: translateY(-3px);
+  border-color: rgb(255 255 255 / 30%);
+  background-color: rgb(255 255 255 / 10%);
+}
+
+.home-buttons a:first-child:hover {
+  box-shadow: 0 14px 34px rgb(124 140 255 / 32%);
+}
+
+.home-buttons a:focus-visible,
+.scroll-arrow:focus-visible {
+  outline: 3px solid var(--home-accent-2);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   AŞAĞI SÜRÜŞDÜRMƏ OXU
+   ========================================= */
+.scroll-arrow {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 50%;
+  color: var(--home-text);
+  background: rgb(255 255 255 / 5%);
+  font-size: 1.5rem;
+  text-decoration: none;
+  transform: translateX(-50%);
+  animation: arrow-float 1.8s ease-in-out infinite;
+  transition:
+    color 200ms ease,
+    background 200ms ease,
+    border-color 200ms ease;
+}
+
+.scroll-arrow:hover {
+  border-color: rgb(57 213 197 / 55%);
+  color: var(--home-accent-2);
+  background: rgb(57 213 197 / 8%);
+}
+
+/* =========================================
+   ANİMASİYALAR
+   ========================================= */
+@keyframes home-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arrow-float {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 7px);
+  }
+}
+
+/* =========================================
+   RESPONSİVLİK (MOBİL)
+   ========================================= */
+@media (max-width: 600px) {
+  .home-context {
+    width: min(100% - 36px, 1120px);
+    padding: 76px 0 100px;
+  }
+
+  .home-text .job-title {
+    margin-top: 18px;
+  }
+
+  .home-text p {
+    line-height: 1.75;
+  }
+
+  .home-buttons {
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .home-buttons a {
+    min-height: 46px;
+    padding-inline: 20px;
+  }
+
+  .scroll-arrow {
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-text,
+  .scroll-arrow {
+    animation: none;
+  }
+
+  .home-buttons a,
+  .scroll-arrow {
+    transition: none;
+  }
+}
